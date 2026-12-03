@@ -8,19 +8,19 @@
           "static": true,
           "settings": {
             "product": "{{ closest.product }}",
-            "media_presentation": "grid",
+            "media_presentation": "carousel",
             "media_columns": "one",
             "image_gap": 0,
             "large_first_image": false,
             "icons_style": "arrow",
-            "slideshow_controls_style": "counter",
+            "slideshow_controls_style": "thumbnails",
             "slideshow_mobile_controls_style": "counter",
-            "thumbnail_position": "left",
-            "thumbnail_width": 57,
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 72,
             "aspect_ratio": "adapt",
             "media_radius": 0,
             "extend_media": true,
-            "constrain_to_viewport": false,
+            "constrain_to_viewport": true,
             "zoom": true,
             "video_loop": false,
             "hide_variants": true,
@@ -50,10 +50,10 @@
             "border_width": 1,
             "border_opacity": 100,
             "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "padding-block-start": 36,
+            "padding-block-end": 40,
+            "padding-inline-start": 48,
+            "padding-inline-end": 40
           },
           "blocks": {
             "heading_m7KmQQ": {
@@ -62,10 +62,10 @@
                 "text": "<h1>{{ closest.product.title }}</h1>",
                 "width": "100%",
                 "max_width": "normal",
-                "alignment": "center",
+                "alignment": "left",
                 "type_preset": "h3",
                 "font": "var(--font-primary--family)",
-                "font_size": "var(--font-size--heading-md)",
+                "font_size": "",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
@@ -94,7 +94,7 @@
                 "show_tax_info": true,
                 "type_preset": "h5",
                 "width": "100%",
-                "alignment": "center",
+                "alignment": "left",
                 "font": "var(--font-body--family)",
                 "font_size": "1rem",
                 "line_height": "normal",
@@ -123,7 +123,7 @@
               "type": "variant-picker",
               "settings": {
                 "product": "{{ closest.product }}",
-                "variant_style": "dropdowns",
+                "variant_style": "buttons",
                 "show_swatches": true,
                 "alignment": "left",
                 "padding-block-start": 12,
@@ -204,7 +204,7 @@
                   "type": "_accordion-row",
                   "settings": {
                     "heading": "Description",
-                    "open_by_default": true
+                    "open_by_default": false
                   },
                   "blocks": {
                     "text_n7A9da": {
@@ -449,7 +449,7 @@
         "product": "{{ closest.product }}",
         "content_width": "content-full-width",
         "desktop_media_position": "left",
-        "equal_columns": true,
+        "equal_columns": false,
         "limit_details_width": true,
         "gap": 0,
         "color_scheme": "scheme-9ea0c092-dab2-4340-b56a-87f7b1824b59",
@@ -463,11 +463,11 @@
         "text_GbxcYC": {
           "type": "text",
           "settings": {
-            "text": "<h3>You may also like</h3>",
+            "text": "<h2>You may also like</h2>",
             "width": "100%",
             "max_width": "normal",
-            "alignment": "center",
-            "type_preset": "h4",
+            "alignment": "left",
+            "type_preset": "h2",
             "font": "var(--font-primary--family)",
             "font_size": "",
             "line_height": "normal",
@@ -730,7 +730,7 @@
         "max_products": 4,
         "columns": 4,
         "mobile_columns": "2",
-        "columns_gap": 16,
+        "columns_gap": 8,
         "rows_gap": 16,
         "icons_style": "arrow",
         "icons_shape": "none",
@@ -740,10 +740,65 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "gc_product_story": {
+      "type": "gc-product-story",
+      "settings": {
+        "show_description": true,
+        "first_image": 2
+      }
+    },
+    "gc_size_band": {
+      "type": "gc-size-band",
+      "disabled": true,
+      "settings": {}
+    },
+    "gc_faq": {
+      "type": "gc-faq",
+      "blocks": {
+        "q0": {
+          "type": "question",
+          "settings": {
+            "question": "When will my pre-order ship?",
+            "answer": "<p>Pre-orders from the new collection dispatch late January 2027. We'll email you tracking as soon as yours is on its way.</p>"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Which globe should I use?",
+            "answer": "<p>Each piece lists its fitting in the description. Our LED spherical globes can be added right above the Add to cart button.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "How do I care for natural materials?",
+            "answer": "<p>Dust gently with a soft dry brush or cloth, and keep pieces out of damp areas and direct weather. Natural fibres vary a little from piece to piece, which is part of their character.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Shipping and returns",
+            "answer": "<p>See our <a href=\"/policies/shipping-policy\">shipping policy</a> and <a href=\"/policies/refund-policy\">returns policy</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q0",
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "settings": {}
     }
   },
   "order": [
     "main",
+    "gc_product_story",
+    "gc_size_band",
+    "gc_faq",
     "product_recommendations_qnzPkn"
   ]
 }

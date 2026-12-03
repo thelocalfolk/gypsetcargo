@@ -1,0 +1,82 @@
+{%- comment -%}
+  Gypset Cargo: newsletter band + burgundy footer (mockup sections 15 and 16).
+{%- endcomment -%}
+<div class="gc-rd gc-signup">
+  <div class="page-width gc-signup__inner">
+    <div class="gc-signup__intro">
+      <h2 class="gc-signup__title">{{ section.settings.signup_heading }}</h2>
+      <p>{{ section.settings.signup_text }}</p>
+    </div>
+    {%- form 'customer', id: 'GcFooterSignup', class: 'gc-signup__form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label class="visually-hidden" for="GcFooterEmail">Email address</label>
+      <input id="GcFooterEmail" type="email" name="contact[email]" autocomplete="email" placeholder="Email address" required>
+      <button type="submit">Sign up</button>
+      {%- if form.posted_successfully? -%}
+        <p class="gc-signup__msg" role="status">Thanks, you're on the list.</p>
+      {%- elsif form.errors -%}
+        <p class="gc-signup__msg" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</div>
+
+<footer class="gc-rd gc-footer">
+  <div class="page-width">
+    <div class="gc-footer__cols">
+      <div class="gc-footer__brand">
+        <a class="gc-footer__logo" href="{{ routes.root_url }}">GYPSET<br>CARGO</a>
+        <p>{{ section.settings.blurb }}</p>
+      </div>
+      {%- assign cols = 'menu_1,menu_2,menu_3' | split: ',' -%}
+      {%- for c in cols -%}
+        {%- assign handle_key = c -%}
+        {%- assign title_key = c | append: '_title' -%}
+        {%- assign menu = linklists[section.settings[handle_key]] -%}
+        <nav class="gc-footer__col" aria-label="{{ section.settings[title_key] | escape }}">
+          <p class="gc-footer__head">{{ section.settings[title_key] }}</p>
+          {%- if menu.links.size > 0 -%}
+            {%- for link in menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+          {%- elsif c == 'menu_3' -%}
+            <a href="/policies/shipping-policy">Shipping and returns</a>
+            <a href="/pages/contact">Sizing and hanging</a>
+            <a href="/collections/arriving-soon">Pre-orders</a>
+            <a href="/pages/contact">Contact</a>
+            <a href="{{ routes.account_url }}">Track your order</a>
+          {%- endif -%}
+        </nav>
+      {%- endfor -%}
+    </div>
+    <div class="gc-footer__base">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }} &middot; <a href="/policies/privacy-policy">Privacy policy</a> &middot; <a href="/policies/terms-of-service">Terms of service</a></p>
+      <ul class="gc-footer__pay" aria-label="Payment methods">
+        {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'gc-footer__payicon' }}</li>{%- endfor -%}
+      </ul>
+      <p class="gc-footer__social">
+        {%- if section.settings.instagram != blank -%}<a href="{{ section.settings.instagram }}" target="_blank" rel="noopener">Instagram</a>{%- endif -%}
+        {%- if section.settings.facebook != blank -%}<a href="{{ section.settings.facebook }}" target="_blank" rel="noopener">Facebook</a>{%- endif -%}
+      </p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "GC footer",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "text", "id": "signup_heading", "label": "Sign-up heading", "default": "Join the Gypset Cargo list" },
+    { "type": "textarea", "id": "signup_text", "label": "Sign-up text", "default": "Be first to hear when new pieces arrive, when pre-orders open and when our sales start." },
+    { "type": "textarea", "id": "blurb", "label": "Brand line", "default": "Handmade pendants, wall sconces and chandeliers in natural materials, designed in Australia." },
+    { "type": "text", "id": "menu_1_title", "label": "Column 1 heading", "default": "Shop" },
+    { "type": "link_list", "id": "menu_1", "label": "Column 1 menu" },
+    { "type": "text", "id": "menu_2_title", "label": "Column 2 heading", "default": "Explore" },
+    { "type": "link_list", "id": "menu_2", "label": "Column 2 menu" },
+    { "type": "text", "id": "menu_3_title", "label": "Column 3 heading", "default": "Help" },
+    { "type": "link_list", "id": "menu_3", "label": "Column 3 menu (leave empty for the standard help links)" },
+    { "type": "url", "id": "instagram", "label": "Instagram link" },
+    { "type": "url", "id": "facebook", "label": "Facebook link" }
+  ],
+  "presets": [{ "name": "GC footer" }]
+}
+{% endschema %}

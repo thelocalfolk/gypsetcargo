@@ -1,0 +1,46 @@
+{%- comment -%}
+  Gypset Cargo: full-width photo hero with a soft bottom gradient (mockup section 3).
+{%- endcomment -%}
+<section class="gc-rd gc-hero" style="--gc-hero-h: {{ section.settings.height }}px; --gc-hero-pos: {{ section.settings.focal }};">
+  <div class="gc-hero__media">
+    {%- if section.settings.image != blank -%}
+      {%- if section.settings.mobile_image != blank -%}
+        <picture>
+          <source media="(max-width: 749px)" srcset="{{ section.settings.mobile_image | image_url: width: 900 }} 900w, {{ section.settings.mobile_image | image_url: width: 1300 }} 1300w" sizes="100vw">
+          {{ section.settings.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '900, 1400, 1800, 2400', alt: section.settings.image.alt }}
+        </picture>
+      {%- else -%}
+        {{ section.settings.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750, 1100, 1400, 1800, 2400', alt: section.settings.image.alt }}
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+  <div class="gc-hero__shade" aria-hidden="true"></div>
+  <div class="gc-hero__body page-width">
+    {%- if section.settings.eyebrow != blank -%}<p class="gc-hero__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h1 class="gc-hero__title">{{ section.settings.heading }}</h1>
+    {%- if section.settings.text != blank -%}<p class="gc-hero__text">{{ section.settings.text }}</p>{%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a class="gc-hero__btn" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "GC hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "image_picker", "id": "mobile_image", "label": "Mobile image (optional)" },
+    { "type": "select", "id": "focal", "label": "Image focus", "options": [
+      { "value": "center 20%", "label": "Top" }, { "value": "center 40%", "label": "Upper middle" }, { "value": "center", "label": "Middle" }, { "value": "center 80%", "label": "Bottom" }
+    ], "default": "center 40%" },
+    { "type": "range", "id": "height", "label": "Height on desktop", "min": 480, "max": 900, "step": 10, "unit": "px", "default": 760 },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Handmade lighting" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "In a new light" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Pendants, wall sconces and chandeliers in natural materials, designed to bring texture and warmth to every room." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the new collection" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "GC hero" }]
+}
+{% endschema %}
