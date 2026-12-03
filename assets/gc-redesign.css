@@ -160,8 +160,9 @@
 @media (max-width:749px) { .gc-designer { padding-block:56px; gap:32px; } .gc-designer__title { font-size:32px; } }
 
 /* Product cards: outline buttons like the mockup */
-.gc-card-btn button, .gc-card-btn a { background:transparent; color:#3B3130; border:1px solid #3B3130; }
-.gc-card-btn button:hover, .gc-card-btn a:hover { background:#61272E; border-color:#61272E; color:#FFFAF5; }
+.gc-card-btn .gc-card-btn__label { width:100%; min-height:44px; display:flex; align-items:center; justify-content:center; border-radius:999px; font-size:13px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; box-sizing:border-box; }
+.gc-card-btn button, .gc-card-btn a, .gc-card-btn .gc-card-btn__label { background:transparent; color:#3B3130; border:1px solid #3B3130; }
+.gc-card-btn button:hover, .gc-card-btn a:hover, .gc-card-btn .gc-card-btn__label:hover { background:#61272E; border-color:#61272E; color:#FFFAF5; }
 
 /* Newsletter band + burgundy footer */
 .gc-signup__inner { display:flex; flex-wrap:wrap; gap:32px; align-items:center; justify-content:space-between; padding-block:72px; }
@@ -176,7 +177,7 @@
 .gc-footer { background:var(--gc-burgundy); color:#E8D9CC; padding-block:72px 32px; }
 .gc-footer__cols { display:flex; flex-wrap:wrap; gap:48px; }
 .gc-footer__brand { flex:2 1 280px; max-width:360px; display:flex; flex-direction:column; gap:16px; }
-.gc-footer__logo { font-family:var(--font-heading--family); font-size:26px; letter-spacing:.28em; line-height:1; color:var(--gc-cream); text-decoration:none; }
+.gc-footer .gc-footer__logo { font-family:var(--font-heading--family); font-size:26px; letter-spacing:.28em; line-height:1; color:var(--gc-cream); text-decoration:none; }
 .gc-footer__brand p { margin:0; font-size:14px; line-height:1.6; color:#E8D9CC; }
 .gc-footer__col { flex:1 1 150px; display:flex; flex-direction:column; gap:10px; }
 .gc-footer__head { margin:0; color:var(--gc-cream); font-weight:500 !important; font-size:12px; letter-spacing:.14em; text-transform:uppercase; }

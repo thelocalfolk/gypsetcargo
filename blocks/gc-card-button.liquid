@@ -15,7 +15,9 @@
         </button>
       {%- endform -%}
     {%- else -%}
-      <a href="{{ p.url }}">{% if is_pre %}Pre-order{% else %}Choose options{% endif %}</a>
+      {%- comment -%} The card is already one big link to the product, and a link can't sit inside a link,
+        so this is a styled label: clicking it follows the card's own link. {%- endcomment -%}
+      <span class="gc-card-btn__label" aria-hidden="true">{% if is_pre %}Pre-order{% else %}Choose options{% endif %}</span>
     {%- endif -%}
   </div>
 {%- endif -%}
