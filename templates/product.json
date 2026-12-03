@@ -750,6 +750,7 @@
     },
     "gc_size_band": {
       "type": "gc-size-band",
+      "disabled": true,
       "settings": {}
     },
     "gc_faq": {
