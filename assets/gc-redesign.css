@@ -9,14 +9,18 @@
 .gc-rd .gc-pill--ghost:hover { color:var(--gc-cream); }
 
 /* Help strip */
-.gc-help-strip { display:flex; flex-wrap:wrap; border-bottom:1px solid var(--gc-line); }
+.gc-help-strip { border-bottom:1px solid var(--gc-line); }
+.gc-help-strip__set { display:flex; flex-wrap:wrap; }
+.gc-help-strip__set[aria-hidden="true"] { display:none; }
 .gc-help-strip a { flex:1 1 200px; display:flex; align-items:center; justify-content:center; gap:10px; padding:14px 16px; text-decoration:none; font-size:14px; letter-spacing:.04em; color:var(--gc-burgundy); border-right:1px solid var(--gc-line); }
-.gc-help-strip a:last-child { border-right:0; }
+.gc-help-strip__set a:last-child { border-right:0; }
 .gc-help-strip svg { flex:none; color:var(--gc-gold); }
 @media (max-width:749px) {
-  .gc-help-strip { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .gc-help-strip a { justify-content:flex-start; font-size:13px; padding:12px 14px; min-height:48px; border-bottom:1px solid var(--gc-line); }
-  .gc-help-strip a:nth-child(2n) { border-right:0; }
+  .gc-help-strip__viewport { overflow:hidden; -webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent); }
+  .gc-help-strip__track { display:flex; width:max-content; animation:gc-marquee 22s linear infinite; }
+  .gc-help-strip__viewport:hover .gc-help-strip__track { animation-play-state:paused; }
+  .gc-help-strip__set, .gc-help-strip__set[aria-hidden="true"] { display:flex; flex-wrap:nowrap; flex:none; gap:32px; padding-right:32px; }
+  .gc-help-strip a { flex:none; font-size:13px; padding:0; min-height:48px; border-right:0; white-space:nowrap; }
 }
 
 /* Press strip */
@@ -92,3 +96,4 @@
    (also used by the conversion-features sections). */
 .page-width { width:100%; max-width:calc(var(--normal-page-width, 1440px) + 80px); margin-inline:auto; padding-inline:16px; box-sizing:border-box; }
 @media (min-width:750px) { .page-width { padding-inline:40px; } }
+@media (prefers-reduced-motion:reduce) { .gc-help-strip__track { animation:none; } }
