@@ -4,23 +4,30 @@
   or takes an uploaded image instead.
 {%- endcomment -%}
 <div class="gc-rd page-width">
-  <section class="gc-press" aria-label="{{ section.settings.heading | escape }}">
+  <section class="gc-press" style="--gc-marquee-time: {{ section.settings.speed }}s" aria-label="{{ section.settings.heading | escape }}">
     {%- if section.settings.heading != blank -%}<p class="gc-eyebrow">{{ section.settings.heading }}</p>{%- endif -%}
-    <ul class="gc-press__logos">
+    <div class="gc-marquee">
+      <div class="gc-marquee__track">
+        {%- for pass in (1..2) -%}
+        <ul class="gc-press__logos"{% if pass == 2 %} aria-hidden="true"{% endif %}>
       {%- for block in section.blocks -%}
         {%- assign h = block.settings.height -%}
-        <li {{ block.shopify_attributes }}>
+        {%- if pass == 1 -%}{%- assign alt = block.settings.name -%}{%- else -%}{%- assign alt = '' -%}{%- endif -%}
+        <li {% if pass == 1 %}{{ block.shopify_attributes }}{% endif %}>
           {%- if block.settings.image != blank -%}
             {%- assign style = 'height:' | append: h | append: 'px;width:auto' -%}
-            {{ block.settings.image | image_url: height: 160 | image_tag: alt: block.settings.name, height: h, style: style, loading: 'lazy' }}
+            {{ block.settings.image | image_url: height: 160 | image_tag: alt: alt, height: h, style: style, loading: 'lazy' }}
           {%- elsif block.settings.asset != blank -%}
-            <img src="{{ block.settings.asset | asset_url }}" alt="{{ block.settings.name | escape }}" width="{{ block.settings.width }}" height="{{ h }}" style="height:{{ h }}px;width:{{ block.settings.width }}px" loading="lazy">
+            <img src="{{ block.settings.asset | asset_url }}" alt="{{ alt | escape }}" width="{{ block.settings.width }}" height="{{ h }}" style="height:{{ h }}px;width:{{ block.settings.width }}px" loading="lazy">
           {%- else -%}
             <span>{{ block.settings.name }}</span>
           {%- endif -%}
         </li>
       {%- endfor -%}
-    </ul>
+        </ul>
+        {%- endfor -%}
+      </div>
+    </div>
   </section>
 </div>
 
@@ -28,7 +35,8 @@
 {
   "name": "GC press strip",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "As featured in" }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "As featured in" },
+    { "type": "range", "id": "speed", "label": "Scroll time for one loop", "min": 15, "max": 90, "step": 5, "unit": "s", "default": 40 }
   ],
   "blocks": [
     {

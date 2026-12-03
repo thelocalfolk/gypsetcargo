@@ -21,9 +21,14 @@
 
 /* Press strip */
 .gc-press { padding-block:40px; display:flex; flex-direction:column; align-items:center; gap:24px; text-align:center; }
-.gc-press__logos { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:28px 48px; max-width:1280px; }
+.gc-press__logos { list-style:none; margin:0; padding:0 64px 0 0; display:flex; flex:none; align-items:center; gap:64px; }
 .gc-press__logos img { display:block; width:auto; }
-@media (max-width:749px) { .gc-press__logos { gap:20px 28px; } .gc-press__logos img { transform:scale(.72); } }
+@media (max-width:749px) { .gc-press__logos { gap:36px; padding-right:36px; } .gc-press__logos img { transform:scale(.72); } }
+.gc-marquee { width:100%; overflow:hidden; -webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent); }
+.gc-marquee__track { display:flex; width:max-content; animation:gc-marquee var(--gc-marquee-time,40s) linear infinite; }
+.gc-marquee:hover .gc-marquee__track { animation-play-state:paused; }
+@keyframes gc-marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+@media (prefers-reduced-motion:reduce) { .gc-marquee__track { animation:none; } }
 
 /* Campaign tiles */
 .gc-tiles3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding-block:24px 56px; }
