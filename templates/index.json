@@ -2439,7 +2439,8 @@
         "logo_9"
       ],
       "settings": {
-        "heading": "As featured in"
+        "heading": "As featured in",
+        "speed": 40
       }
     },
     "gc_campaign_tiles": {
