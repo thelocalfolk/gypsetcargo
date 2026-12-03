@@ -303,7 +303,8 @@
         "slide_height_mobile_custom": 70,
         "padding-block-start": 0,
         "padding-block-end": 0
-      }
+      },
+      "disabled": true
     },
     "hero_MVUtj6": {
       "type": "hero",
@@ -567,7 +568,7 @@
             "product_list_text_enhDjX": {
               "type": "_product-list-text",
               "settings": {
-                "text": "<h3>Arriving Soon: Pre-order Now</h3>",
+                "text": "<h3>Arriving January 2027</h3>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -592,11 +593,11 @@
             "gc_preorder_sub": {
               "type": "_product-list-text",
               "settings": {
-                "text": "<p>Our newest pieces land in January. Pre-orders are paid in full at checkout and are expected to dispatch in late January 2027.</p>",
+                "text": "<h2>The new collection</h2>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
-                "type_preset": "rte",
+                "type_preset": "h2",
                 "font": "var(--font-primary--family)",
                 "font_size": "",
                 "line_height": "normal",
@@ -933,7 +934,8 @@
         "color_scheme": "scheme-02ca9fb8-0445-4c93-bf04-6ccae14f10ba",
         "padding-block-start": 27,
         "padding-block-end": 83
-      }
+      },
+      "disabled": true
     },
     "product_list_UwRqN4": {
       "type": "product-list",
@@ -974,7 +976,7 @@
             "product_list_text_zR8Cq9": {
               "type": "_product-list-text",
               "settings": {
-                "text": "<h3>Shop our Favourites</h3>",
+                "text": "<h3>Signature pieces</h3>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -995,10 +997,62 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "gc_fav_title": {
+              "type": "_product-list-text",
+              "settings": {
+                "text": "<h2>Our favourites</h2>",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h2",
+                "font": "var(--font-primary--family)",
+                "font_size": "",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "gc_fav_sub": {
+              "type": "_product-list-text",
+              "settings": {
+                "text": "<p>The chandeliers, pendants and sconces our customers come back for.</p>",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-primary--family)",
+                "font_size": "",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
             }
           },
           "block_order": [
-            "product_list_text_zR8Cq9"
+            "product_list_text_zR8Cq9",
+            "gc_fav_title",
+            "gc_fav_sub"
           ]
         },
         "static-product-card": {
@@ -1725,7 +1779,8 @@
         "gradient_direction": "to top",
         "padding-block-start": 75,
         "padding-block-end": 75
-      }
+      },
+      "disabled": true
     },
     "section_e7t3FF": {
       "type": "section",
@@ -2467,10 +2522,11 @@
         "t3": {
           "type": "tile",
           "settings": {
-            "image": "shopify://shop_images/Hero.png",
+            "image": "",
             "title": "The sale edit",
             "cta": "Shop sale",
-            "link": "shopify://collections/sale-items"
+            "link": "shopify://collections/sale-items",
+            "collection": "sale-items"
           }
         }
       },
@@ -2492,17 +2548,86 @@
         "button_label": "Send us your space",
         "button_link": "/pages/contact"
       }
+    },
+    "gc_hero": {
+      "type": "gc-hero",
+      "settings": {
+        "image": "shopify://shop_images/Napoli.jpg",
+        "focal": "center 40%",
+        "height": 760,
+        "eyebrow": "Handmade lighting",
+        "heading": "In a new light",
+        "text": "Pendants, wall sconces and chandeliers in natural materials, designed to bring texture and warmth to every room.",
+        "button_label": "Shop the new collection",
+        "button_link": "shopify://collections/arriving-soon"
+      }
+    },
+    "gc_categories": {
+      "type": "gc-categories",
+      "settings": {
+        "heading": "Shop by category",
+        "text": "Statement lighting for every room of the home."
+      },
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": {
+            "collection": "pendants"
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "collection": "wall-sconces",
+            "label": "Wall sconces"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "collection": "chandeliers"
+          }
+        },
+        "c4": {
+          "type": "category",
+          "settings": {
+            "collection": "sale-items",
+            "label": "Sale"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
+    },
+    "gc_designer": {
+      "type": "gc-designer",
+      "settings": {
+        "image": "shopify://shop_images/RKW-5398.jpg",
+        "eyebrow": "Meet the designer",
+        "heading": "Crafted with intention",
+        "text": "<p>Jillian Middleton, the creative force behind Gypset Cargo, brings a thoughtful and intuitive approach to lighting design. Based in Byron Bay, she draws inspiration from the coastal landscapes around her and her global travels, weaving together natural textures, sculptural forms and a sense of grounded elegance.</p>",
+        "tagline": "Elevated simplicity. Inspired by nature.",
+        "button_label": "Read our story",
+        "button_link": "shopify://pages/our-story"
+      }
     }
   },
   "order": [
     "slideshow_q9Jba7",
     "gc_help_strip",
+    "gc_hero",
     "gc_press_strip",
     "gc_campaign_tiles",
     "product_list_eaqBje",
     "collection_links_KwHnkr",
+    "gc_categories",
     "product_list_UwRqN4",
     "section_eeDNjz",
+    "gc_designer",
     "gc_lighting_help",
     "media_with_content_nBXLVV",
     "gc_trust_strip",

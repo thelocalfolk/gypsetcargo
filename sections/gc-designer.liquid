@@ -1,0 +1,35 @@
+{%- comment -%}
+  Gypset Cargo: meet the designer. Portrait left, story right (mockup section 9).
+{%- endcomment -%}
+<section class="gc-rd page-width gc-designer">
+  <div class="gc-designer__media">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 460px, 100vw', widths: '500, 750, 1000', alt: section.settings.image.alt }}
+    {%- endif -%}
+  </div>
+  <div class="gc-designer__body">
+    {%- if section.settings.eyebrow != blank -%}<p class="gc-eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h2 class="gc-designer__title">{{ section.settings.heading }}</h2>
+    <div class="gc-designer__text">{{ section.settings.text }}</div>
+    {%- if section.settings.tagline != blank -%}<p class="gc-designer__tagline">{{ section.settings.tagline }}</p>{%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <div><a class="gc-pill gc-pill--ghost" href="{{ section.settings.button_link | default: '/pages/our-story' }}">{{ section.settings.button_label }}</a></div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "GC meet the designer",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Portrait" },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Meet the designer" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Crafted with intention" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Jillian Middleton, the creative force behind Gypset Cargo, brings a thoughtful and intuitive approach to lighting design.</p>" },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Elevated simplicity. Inspired by nature." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Read our story" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "GC meet the designer" }]
+}
+{% endschema %}
