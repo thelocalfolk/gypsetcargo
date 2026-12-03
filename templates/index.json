@@ -2482,6 +2482,7 @@
     },
     "gc_lighting_help": {
       "type": "gc-lighting-help",
+      "disabled": true,
       "settings": {
         "image": "shopify://shop_images/Napoli2.jpg",
         "eyebrow": "Lighting help",
