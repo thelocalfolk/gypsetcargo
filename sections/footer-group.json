@@ -425,10 +425,25 @@
         "background_image_position": "cover",
         "padding-block-start": 64,
         "padding-block-end": 16
+      },
+      "disabled": true
+    },
+    "gc_footer": {
+      "type": "gc-footer",
+      "settings": {
+        "menu_1_title": "Shop",
+        "menu_1": "shop",
+        "menu_2_title": "Explore",
+        "menu_2": "footer",
+        "menu_3_title": "Help",
+        "menu_3": "",
+        "instagram": "https://www.instagram.com/gypset_cargo/",
+        "facebook": "https://www.facebook.com/gypsetcargoaustralia"
       }
     }
   },
   "order": [
-    "footer"
+    "footer",
+    "gc_footer"
   ]
 }
