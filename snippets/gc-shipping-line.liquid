@@ -6,7 +6,7 @@
   <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17.5" cy="17.5" r="1.5"/></svg>
   <p>
     Delivered Australia-wide from northern NSW. Shipping is calculated at checkout.
-    <a href="{{ shop.shipping_policy.url | default: '/policies/shipping-policy' }}">Shipping &amp; returns</a>
+    {%- if shop.shipping_policy.body != blank %} <a href="{{ shop.shipping_policy.url }}">Shipping policy</a>{%- endif -%}
   </p>
 </div>
 <style>

@@ -10,6 +10,7 @@
     {%- if p.has_only_default_variant or p.variants.size == 1 -%}
       {%- form 'product', p, data-type: 'add-to-cart-form' -%}
         <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">
+        {%- if is_pre -%}<input type="hidden" name="properties[Pre-order]" value="Paid in full, dispatching late Feb 2027">{%- endif -%}
         <button type="submit" name="add" {% unless p.available %}disabled{% endunless %}>
           {%- if p.available == false -%}Sold out{%- elsif is_pre -%}Pre-order{%- else -%}Add to cart{%- endif -%}
         </button>

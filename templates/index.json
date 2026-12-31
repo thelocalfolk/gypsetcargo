@@ -568,7 +568,7 @@
             "product_list_text_enhDjX": {
               "type": "_product-list-text",
               "settings": {
-                "text": "<h3>Arriving January 2027</h3>",
+                "text": "<h3>Arriving late February 2027</h3>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -2371,7 +2371,7 @@
           "type": "link",
           "settings": {
             "label": "Trade accounts",
-            "link": "/pages/trade-application",
+            "link": "/pages/trade-registration",
             "icon": "trade"
           }
         }
@@ -2521,6 +2521,7 @@
         },
         "t3": {
           "type": "tile",
+          "disabled": true,
           "settings": {
             "image": "",
             "title": "The sale edit",
@@ -2590,6 +2591,7 @@
         },
         "c4": {
           "type": "category",
+          "disabled": true,
           "settings": {
             "collection": "sale-items",
             "label": "Sale"

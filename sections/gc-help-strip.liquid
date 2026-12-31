@@ -1,5 +1,6 @@
 {%- comment -%}
   Gypset Cargo: help strip under the header (from the Double homepage). One block per link, with an icon.
+  A link to a page or policy that does not exist yet is left out, so shoppers never land on a 404.
 {%- endcomment -%}
 <nav class="gc-rd gc-help-strip color-{{ section.settings.color_scheme }}" aria-label="{{ section.settings.aria_label | escape }}">
   <div class="gc-help-strip__viewport">
@@ -7,6 +8,21 @@
     {%- for pass in (1..2) -%}
     <div class="gc-help-strip__set"{% if pass == 2 %} aria-hidden="true"{% endif %}>
         {%- for block in section.blocks -%}
+          {%- liquid
+            assign gc_link = block.settings.link | append: ''
+            if gc_link contains '/policies/shipping-policy' and shop.shipping_policy.body == blank
+              continue
+            endif
+            if gc_link contains '/policies/refund-policy' and shop.refund_policy.body == blank
+              continue
+            endif
+            if gc_link contains '/pages/'
+              assign gc_page = gc_link | split: '/pages/' | last | split: '?' | first | split: '#' | first
+              if pages[gc_page].url == blank
+                continue
+              endif
+            endif
+          -%}
           <a href="{{ block.settings.link | default: '#' }}" {% if pass == 1 %}{{ block.shopify_attributes }}{% else %}tabindex="-1"{% endif %}>
             {%- case block.settings.icon -%}
               {%- when 'size' -%}<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="18" height="12"/><path d="M7 6v4M11 6v3M15 6v4M19 6v3"/></svg>

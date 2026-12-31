@@ -43,7 +43,7 @@
         "gate_heading": "Stockists only",
         "gate_text": "<p>This page is for approved Gypset Cargo stockists. Please log in to your trade account to view live stock levels and pricing.</p>",
         "gate_button_label": "Log in",
-        "gate_apply_url": "shopify://pages/trade-application",
+        "gate_apply_url": "shopify://pages/trade-registration",
         "gate_apply_label": "Apply for a trade account",
         "color_scheme": "scheme-9ea0c092-dab2-4340-b56a-87f7b1824b59",
         "header_background": "",

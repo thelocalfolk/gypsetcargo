@@ -38,7 +38,8 @@
           {%- if menu.links.size > 0 -%}
             {%- for link in menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
           {%- elsif c == 'menu_3' -%}
-            <a href="/policies/shipping-policy">Shipping and returns</a>
+            {%- if shop.shipping_policy.body != blank -%}<a href="{{ shop.shipping_policy.url }}">Shipping</a>{%- endif -%}
+            {%- if shop.refund_policy.body != blank -%}<a href="{{ shop.refund_policy.url }}">Returns</a>{%- endif -%}
             <a href="/pages/contact">Sizing and hanging</a>
             <a href="/collections/arriving-soon">Pre-orders</a>
             <a href="/pages/contact">Contact</a>

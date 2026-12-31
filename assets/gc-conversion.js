@@ -6,7 +6,7 @@
  * - Mobile sticky add to cart
  * Markup lives in snippets/gc-*.liquid and sections/gc-*.liquid.
  */
-import { CartAddEvent } from '@theme/events';
+import { CartAddEvent, ThemeEvents } from '@theme/events';
 
 const LIGHTS_KEY = 'gc-lights';
 const WISH_KEY = 'gc-wishlist';
@@ -120,7 +120,8 @@ async function addToCart(button) {
     label.textContent = button.dataset.addedText || 'Added';
     document.dispatchEvent(
       new CartAddEvent({}, 'gc-add', {
-        source: 'gc-conversion',
+        /* cart-icon.js adds to the count for this source; for any other it replaces the count */
+        source: 'product-form-component',
         itemCount: quantity,
         variantId: String(id),
       })
@@ -259,7 +260,27 @@ function setupStickyAtc() {
   io.observe(realButton);
 }
 
+/* ---------- Keep "add a pair" and sticky prices right when the shopper changes colour ---------- */
+
+function refreshVariantPrices(event) {
+  const target = event.target instanceof Element ? event.target : null;
+  const html = event.detail?.data?.html;
+  /* Colour swatches on product cards and in quick add belong to another product */
+  if (!html?.querySelector || target?.closest('product-card, #quick-add-dialog, .quick-add-modal')) return;
+
+  const pair = document.querySelector('[data-gc-pair]');
+  const newPair = html.querySelector('[data-gc-pair]');
+  if (pair && newPair) pair.innerHTML = newPair.innerHTML;
+
+  const price = document.querySelector('[data-gc-sticky-price]');
+  const newPrice = html.querySelector('[data-gc-sticky-price]');
+  if (price && newPrice) price.textContent = newPrice.textContent;
+}
+
 /* ---------- Wiring ---------- */
+
+document.addEventListener(ThemeEvents.variantUpdate, refreshVariantPrices);
+
 
 document.addEventListener('click', (event) => {
   const target = event.target instanceof Element ? event.target : null;

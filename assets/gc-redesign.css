@@ -35,7 +35,7 @@
 @media (prefers-reduced-motion:reduce) { .gc-marquee__track { animation:none; } }
 
 /* Campaign tiles */
-.gc-tiles3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding-block:24px 56px; }
+.gc-tiles3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:8px; padding-block:24px 56px; }
 .gc-tile { position:relative; display:flex; align-items:flex-end; aspect-ratio:4/5; overflow:hidden; text-decoration:none; background:var(--gc-panel); }
 .gc-tile img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .gc-tile::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(40,18,20,.6), rgba(40,18,20,0) 60%); }
